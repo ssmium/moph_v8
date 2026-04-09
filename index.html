@@ -1,0 +1,2090 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="티앤모프(TI&MOPH)는 K-뷰티 브랜드의 글로벌 마케팅과 유통을 전문으로 하는 글로벌 H&B 솔루션 기업입니다.">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="티앤모프(TI&MOPH) | 글로벌 K-뷰티 마케팅 전문 기업">
+    <meta property="og:description" content="일본·동남아·대만에서 판매로 이어지는 K-뷰티 인플루언서 마케팅 솔루션">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1200&q=80">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    
+    <title>티앤모프(TI&MOPH) | 글로벌 K-뷰티 마케팅 전문 기업</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="https://www.google.com/s2/favicons?domain=timophmarketing.com&sz=32">
+    <link rel="icon" type="image/png" sizes="16x16" href="https://www.google.com/s2/favicons?domain=timophmarketing.com&sz=16">
+    
+    <style>
+        /* ===== CSS Variables ===== */
+        :root {
+            --primary-color: #FF6B6B;
+            --secondary-color: #4ECDC4;
+            --dark-navy: #1A2332;
+            --light-gray: #F5F5F5;
+            --text-dark: #333333;
+            --text-gray: #666666;
+            --white: #FFFFFF;
+            --border-color: #E0E0E0;
+            --shadow: 0 4px 20px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        /* ===== Reset ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* ===== Page Sections ===== */
+        .page-section {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        /* ===== Navigation ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(26, 35, 50, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--white);
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+            background: rgba(255, 107, 107, 0.1);
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .lang-btn {
+            background: transparent;
+            color: var(--white);
+            padding: 0.5rem 0.75rem;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .lang-btn:hover,
+        .lang-btn.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: transparent;
+            color: var(--white);
+            font-size: 1.5rem;
+            padding: 0.5rem;
+        }
+
+        /* ===== Home Section (Video Hero) ===== */
+        #home {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .video-hero {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        #bg-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(26,35,50,0.85) 0%, rgba(255,107,107,0.3) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            color: var(--white);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            font-weight: 300;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.3);
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        .cta-button {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button.primary {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .cta-button.primary:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,107,107,0.4);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--white);
+            color: var(--dark-navy);
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== About Section — Amorepacific Style ===== */
+        #about {
+            background: var(--white);
+        }
+
+        /* Hero */
+        .about-hero {
+            padding: 9rem 2rem 5rem;
+            text-align: center;
+            background: var(--white);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .about-hero-eyebrow {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 800;
+            color: var(--dark-navy);
+            line-height: 1;
+            letter-spacing: -0.02em;
+            margin-bottom: 2.5rem;
+        }
+
+        .about-hero-statement {
+            font-size: clamp(1rem, 1.5vw, 1.3rem);
+            color: var(--text-gray);
+            max-width: 680px;
+            margin: 0 auto;
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        /* Feature Cards */
+        .feature-cards-wrap {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 5rem 2rem 0;
+        }
+
+        .feature-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .feature-card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border-right: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .feature-card:last-child {
+            border-right: none;
+        }
+
+        .feature-card-img-wrap {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+        }
+
+        .feature-card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .feature-card:hover .feature-card-img-wrap img {
+            transform: scale(1.05);
+        }
+
+        .feature-card-body {
+            padding: 2.5rem 2rem 3rem;
+            background: var(--white);
+        }
+
+        .feature-card-body h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark-navy);
+            margin-bottom: 1rem;
+            letter-spacing: 0.02em;
+        }
+
+        .feature-card-body p {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            line-height: 1.85;
+        }
+
+        .feature-card-arrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-top: 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            transition: gap 0.2s ease;
+        }
+
+        .feature-card:hover .feature-card-arrow {
+            gap: 0.7rem;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--dark-navy);
+            padding: 4rem 2rem;
+            margin-top: 0;
+        }
+
+        .stats-bar-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0;
+            text-align: center;
+        }
+
+        .stat-bar-item {
+            border-right: 1px solid rgba(255,255,255,0.15);
+            padding: 0 2rem;
+            overflow: hidden;
+        }
+
+        .stat-bar-item:last-child {
+            border-right: none;
+        }
+
+        .stat-bar-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.2rem, 2vw, 2rem);
+            font-weight: 800;
+            color: var(--primary-color);
+            line-height: 1.1;
+            margin-bottom: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .stat-bar-label {
+            font-size: 0.8rem;
+            color: rgba(255,255,255,0.7);
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-bar-desc {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.45);
+            line-height: 1.6;
+        }
+
+        /* Vision Block */
+        .vision-block {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .vision-block h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.8rem);
+            font-weight: 800;
+            color: var(--dark-navy);
+            margin-bottom: 2rem;
+        }
+
+        .vision-block p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            line-height: 1.9;
+            margin-bottom: 1.2rem;
+            text-align: center;
+        }
+
+        .vision-values {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: var(--border-color);
+            margin-top: 4rem;
+        }
+
+        .vision-value-item {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .vision-value-num {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--border-color);
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .vision-value-item h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark-navy);
+            margin-bottom: 0.75rem;
+        }
+
+        .vision-value-item p {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            line-height: 1.7;
+            margin: 0;
+        }
+
+        /* Section & misc (kept for services page) */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--dark-navy);
+        }
+
+        .content-box {
+            background: var(--light-gray);
+            padding: 3rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+        }
+
+        .content-box h3 {
+            font-size: 2rem;
+            color: var(--dark-navy);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .content-box p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-item {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .value-item h4 {
+            font-size: 1.3rem;
+            color: var(--dark-navy);
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .value-item p {
+            color: var(--text-gray);
+            line-height: 1.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .feature-cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .feature-card {
+                border-right: none;
+            }
+            .stats-bar-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stat-bar-item:nth-child(2) {
+                border-right: none;
+            }
+            .vision-values {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== Business Info Section (Kolmar Style) ===== */
+        #services {
+            background: var(--white);
+        }
+
+        /* Page Hero */
+        .biz-hero {
+            background: var(--dark-navy);
+            color: var(--white);
+            padding: 9rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .biz-hero::after {
+            content: 'BUSINESS';
+            position: absolute;
+            bottom: -1rem;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(5rem, 15vw, 12rem);
+            font-weight: 900;
+            color: rgba(255,255,255,0.04);
+            letter-spacing: 0.1em;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
+        .biz-hero-eyebrow {
+            font-size: 0.75rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .biz-hero h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+        }
+
+        .biz-hero p {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.65);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        /* Biz Section Wrapper */
+        .biz-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .biz-section + .biz-section {
+            border-top: 1px solid var(--border-color);
+        }
+
+        .biz-section-alt {
+            background: #f8f8f8;
+        }
+
+        .biz-section-alt .biz-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        /* Section Header */
+        .biz-sec-header {
+            margin-bottom: 4rem;
+        }
+
+        .biz-sec-en {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 900;
+            color: var(--dark-navy);
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .biz-sec-divider {
+            width: 40px;
+            height: 3px;
+            background: var(--primary-color);
+            margin: 1.2rem 0;
+        }
+
+        .biz-sec-ko {
+            font-size: 1rem;
+            color: var(--text-gray);
+            line-height: 1.9;
+            max-width: 700px;
+        }
+
+        /* Process Steps */
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .process-step {
+            padding: 2.5rem 1.5rem;
+            border-right: 1px solid var(--border-color);
+            position: relative;
+            background: var(--white);
+            transition: var(--transition);
+        }
+
+        .process-step:last-child {
+            border-right: none;
+        }
+
+        .process-step:hover {
+            background: var(--dark-navy);
+            color: var(--white);
+        }
+
+        .process-step:hover .ps-num,
+        .process-step:hover .ps-title,
+        .process-step:hover .ps-desc {
+            color: var(--white);
+        }
+
+        .process-step:hover .ps-num {
+            color: var(--primary-color);
+        }
+
+        .ps-num {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--border-color);
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .ps-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--dark-navy);
+            margin-bottom: 1rem;
+            line-height: 1.4;
+            transition: var(--transition);
+        }
+
+        .ps-desc {
+            font-size: 0.82rem;
+            color: var(--text-gray);
+            line-height: 1.75;
+            transition: var(--transition);
+        }
+
+        /* Principle Cards (Localization) */
+        .principle-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            border: 1px solid var(--border-color);
+        }
+
+        .principle-card {
+            padding: 3rem 2.5rem;
+            border-right: 1px solid var(--border-color);
+            background: var(--white);
+            transition: var(--transition);
+        }
+
+        .principle-card:last-child {
+            border-right: none;
+        }
+
+        .principle-card:hover {
+            background: var(--primary-color);
+        }
+
+        .principle-card:hover .pc-num,
+        .principle-card:hover .pc-title,
+        .principle-card:hover .pc-subtitle,
+        .principle-card:hover .pc-desc {
+            color: var(--white);
+        }
+
+        .pc-num {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            transition: var(--transition);
+        }
+
+        .pc-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--dark-navy);
+            margin-bottom: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .pc-subtitle {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .pc-desc {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            line-height: 1.8;
+            transition: var(--transition);
+        }
+
+        /* Data Marketing Grid */
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .data-card {
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            background: var(--white);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .data-card::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-color);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .data-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .dc-stat {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            color: var(--primary-color);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .dc-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark-navy);
+            margin-bottom: 0.75rem;
+        }
+
+        .dc-desc {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            line-height: 1.75;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .process-steps {
+                grid-template-columns: 1fr 1fr;
+            }
+            .principle-cards {
+                grid-template-columns: 1fr;
+            }
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .process-steps {
+                grid-template-columns: 1fr;
+            }
+            .process-step {
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+            }
+        }
+
+        /* ===== CTA Section ===== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-navy) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 2rem;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.25rem;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            background: var(--dark-navy);
+            color: var(--white);
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            line-height: 1.8;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-icon:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.25rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background: var(--dark-navy);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+                gap: 1rem;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.25rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .intro-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-container {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 1.75rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .cta-button {
+                padding: 0.85rem 2rem;
+                font-size: 1rem;
+            }
+
+            .page-hero {
+                padding: 6rem 1rem 3rem;
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showPage('home', null); return false;">TI&<span>MOPH</span></a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a class="nav-link active" onclick="showPage('home', this)" data-i18n="nav.home">홈</a></li>
+                <li><a class="nav-link" onclick="showPage('about', this)" data-i18n="nav.about">회사소개</a></li>
+                <li><a class="nav-link" onclick="showPage('services', this)" data-i18n="nav.services">사업안내</a></li>
+                <li class="lang-switcher">
+                    <button class="lang-btn active" data-lang="ko" onclick="changeLanguage('ko')">KO</button>
+                    <button class="lang-btn" data-lang="en" onclick="changeLanguage('en')">EN</button>
+                    <button class="lang-btn" data-lang="ja" onclick="changeLanguage('ja')">日本語</button>
+                    <button class="lang-btn" data-lang="zh" onclick="changeLanguage('zh')">中文</button>
+                </li>
+            </ul>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Home Page (Video Landing) -->
+    <section id="home" class="page-section active">
+        <div class="video-hero">
+            <video id="bg-video" autoplay muted loop playsinline>
+                <source src="https://res.cloudinary.com/dpvcmcpc2/video/upload/q_auto/f_auto/v1775714481/Video_Project_3_doryxd.mp4" type="video/mp4">
+            </video>
+            <div class="video-overlay"></div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title" data-i18n="home.title">글로벌 K-뷰티를<br>세계와 연결합니다</h1>
+            <p class="hero-subtitle" data-i18n="home.subtitle">브랜드 오피셜몰 입점 지원부터 운영 대행, 글로벌 유통·마케팅까지 브랜드의 해외 성장을 함께합니다</p>
+            
+            <div class="hero-buttons">
+                <a href="#contact" onclick="showPage('about'); setTimeout(() => document.getElementById('contact').scrollIntoView({behavior: 'smooth'}), 100);">
+                    <button class="cta-button primary">문의하기</button>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- About Page -->
+    <section id="about" class="page-section">
+
+        <!-- Hero -->
+        <div class="about-hero">
+            <div class="about-hero-eyebrow">ABOUT TI&MOPH</div>
+            <h1>TI&amp;MOPH</h1>
+            <p class="about-hero-statement" data-i18n="about.intro.text">티앤모프(TI&MOPH)는 K-뷰티 브랜드의 글로벌 진출을 위한 마케팅·유통·운영 솔루션을 제공하는 기업입니다. 브랜드 오피셜몰 입점 지원, 운영 대행, 현지 시장 맞춤형 마케팅 전략을 바탕으로 브랜드가 해외 시장에서 안정적으로 성장할 수 있도록 지원합니다.</p>
+        </div>
+
+        <!-- Feature Cards -->
+        <div class="feature-cards-wrap">
+            <div class="feature-cards-grid">
+
+                <div class="feature-card">
+                    <div class="feature-card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&q=80" alt="Our Story">
+                    </div>
+                    <div class="feature-card-body">
+                        <h3 data-i18n="about.card1.title">Our Story</h3>
+                        <p data-i18n="about.card1.desc">판매로 이어지는 마케팅을 위해, 티앤모프는 단순한 노출을 넘어 구매전환율 향상에 집중합니다. 실제 소비자의 리뷰가 쇼핑몰 추천보다 약 10배 높은 영향력을 가집니다.</p>
+                        <div class="feature-card-arrow">자세히 보기 →</div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?w=800&q=80" alt="Our Localization">
+                    </div>
+                    <div class="feature-card-body">
+                        <h3 data-i18n="about.card2.title">Our Localization</h3>
+                        <p data-i18n="about.card2.desc">50% 이상이 일본·동남아·대만 출신 직원으로 구성되어 원어 CS 응대, 주문처리·배송, 오픈마켓 판매까지 현지 언어로 완전히 지원합니다.</p>
+                        <div class="feature-card-arrow">자세히 보기 →</div>
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-card-img-wrap">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" alt="Our Values">
+                    </div>
+                    <div class="feature-card-body">
+                        <h3 data-i18n="about.card3.title">Our Values</h3>
+                        <p data-i18n="about.card3.desc">데이터 중심의 정교한 타겟 마케팅, 현지화된 인플루언서 네트워크, 마케팅부터 물류까지 원스톱 통합 솔루션으로 글로벌 성공을 이끕니다.</p>
+                        <div class="feature-card-arrow">자세히 보기 →</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stats-bar-inner">
+                <div class="stat-bar-item">
+                    <div class="stat-bar-number">8,021+</div>
+                    <div class="stat-bar-label" data-i18n="about.stats.influencers">현지 뷰티 인플루언서</div>
+                    <div class="stat-bar-desc" data-i18n="about.stats.influencers_desc">티앤모프가 영향력을 직접 관리하는 로컬 뷰티 전문 인플루언서가 마케팅을 진행합니다.</div>
+                </div>
+                <div class="stat-bar-item">
+                    <div class="stat-bar-number">533,305,748</div>
+                    <div class="stat-bar-label" data-i18n="about.stats.reach">잠재 고객 도달</div>
+                    <div class="stat-bar-desc" data-i18n="about.stats.reach_desc">K뷰티 관심도가 높은 잠재 고객에게 브랜드와 제품을 알립니다.</div>
+                </div>
+                <div class="stat-bar-item">
+                    <div class="stat-bar-number">117%</div>
+                    <div class="stat-bar-label" data-i18n="about.stats.engagement">팔로워 참여도</div>
+                    <div class="stat-bar-desc" data-i18n="about.stats.engagement_desc">티앤모프 인플루언서의 팔로워 참여도는 동남아 최상위 인플루언서 대비 117% 높습니다.</div>
+                </div>
+                <div class="stat-bar-item">
+                    <div class="stat-bar-number">1,240,000+</div>
+                    <div class="stat-bar-label" data-i18n="about.stats.data">일일 빅데이터 분석</div>
+                    <div class="stat-bar-desc" data-i18n="about.stats.data_desc">매일 쌓이는 빅데이터를 기반으로 마케팅을 기획, 타겟 광고를 진행합니다.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vision Block -->
+        <div class="vision-block">
+            <h2 data-i18n="about.vision.title">비전 &amp; 미션</h2>
+            <p data-i18n="about.vision.text1"><strong>비전:</strong> K-뷰티 브랜드의 글로벌 성공 파트너</p>
+            <p data-i18n="about.vision.text2"><strong>미션:</strong> 데이터 기반 마케팅과 현지화된 솔루션으로 브랜드의 글로벌 진출을 성공으로 이끕니다.</p>
+
+            <div class="vision-values">
+                <div class="vision-value-item">
+                    <div class="vision-value-num">01</div>
+                    <h4 data-i18n="about.values.value1.title">데이터 중심</h4>
+                    <p data-i18n="about.values.value1.text">일일 124만 건의 빅데이터 분석을 통한 정교한 타겟 마케팅</p>
+                </div>
+                <div class="vision-value-item">
+                    <div class="vision-value-num">02</div>
+                    <h4 data-i18n="about.values.value2.title">현지화 전문성</h4>
+                    <p data-i18n="about.values.value2.text">7개국 8,021명 이상의 현지 인플루언서 네트워크</p>
+                </div>
+                <div class="vision-value-item">
+                    <div class="vision-value-num">03</div>
+                    <h4 data-i18n="about.values.value3.title">통합 솔루션</h4>
+                    <p data-i18n="about.values.value3.text">마케팅부터 유통, 물류까지 원스톱 서비스</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2 data-i18n="about.cta.title">당신의 브랜드를 세계로</h2>
+            <p data-i18n="about.cta.subtitle">티앤모프와 함께 글로벌 시장에 진출하세요</p>
+            <a href="#contact" onclick="document.getElementById('contact').scrollIntoView({behavior: 'smooth'}); return false;">
+                <button class="cta-button primary" style="margin-top: 1rem;">문의하기</button>
+            </a>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-i18n="footer.company.title">TI&MOPH</h3>
+                    <p data-i18n="footer.company.text">글로벌 K-뷰티 마케팅 전문 기업</p>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/artesinsa.official/" target="_blank" class="social-icon">📷</a>
+                        <a href="http://pf.kakao.com/_uLxhTs/chat" target="_blank" class="social-icon">💬</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="footer.brand.title">브랜드</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://artesinsa.com" target="_blank">ArteSinsa</a></li>
+</ul>
+                </div>
+                <div class="footer-section" id="contact">
+                    <h3 data-i18n="footer.contact.title">문의</h3>
+                    <p>Email: <a href="mailto:seop1128@timoph.com">seop1128@timoph.com</a></p>
+                    <p data-i18n="footer.contact.kakao">카카오톡 채널: 티앤모프</p>
+                    <p data-i18n="footer.contact.phone">Tel: 010-9506-8857</p>
+                    <p data-i18n="footer.contact.address">서울특별시 강남구 테헤란로34길 17 혜성빌딩 5층</p>
+                    <p data-i18n="footer.contact.biz">대표 김재민 | 사업자등록번호 272-81-00128</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TI&MOPH. All rights reserved.
+</p>
+            </div>
+        </footer>
+    </section>
+
+    <!-- Business Info Page -->
+    <section id="services" class="page-section">
+
+        <!-- Hero -->
+        <div class="biz-hero">
+            <div class="biz-hero-eyebrow">TI&MOPH</div>
+            <h1 data-i18n="services.hero.title">사업안내</h1>
+            <p data-i18n="services.hero.subtitle">판매로 이어지는 인플루언서 마케팅부터 현지화 솔루션, 데이터 기반 광고까지</p>
+        </div>
+
+        <!-- Section 1: Marketing Solution Process -->
+        <div class="biz-section">
+            <div class="biz-sec-header">
+                <div class="biz-sec-en">Marketing Solution Process</div>
+                <div class="biz-sec-divider"></div>
+                <p class="biz-sec-ko">판매로 이어지는 마케팅의 핵심은 구매전환율 향상입니다. 티앤모프는 현지 전문가 컨설팅부터 인플루언서 리뷰, 타겟 광고, 성과 보고까지 5단계로 브랜드의 해외 매출을 만듭니다.</p>
+            </div>
+
+            <div class="process-steps">
+                <div class="process-step">
+                    <div class="ps-num">01</div>
+                    <div class="ps-title">현지 전문가의<br>마케팅 컨설팅</div>
+                    <div class="ps-desc">브랜드의 마케팅 니즈 체크 및 현지 전문가가 제품·시장을 분석하여 마케팅 포인트 컨설팅</div>
+                </div>
+                <div class="process-step">
+                    <div class="ps-num">02</div>
+                    <div class="ps-title">인플루언서<br>리뷰 마케팅</div>
+                    <div class="ps-desc">로컬 뷰티 전문 인플루언서 풀에서 모집 후 상품 발송, 상품페이지·SNS에 리뷰 작성</div>
+                </div>
+                <div class="process-step">
+                    <div class="ps-num">03</div>
+                    <div class="ps-title">리뷰 컨텐츠<br>보고 & 컨설팅</div>
+                    <div class="ps-desc">리뷰 컨텐츠 분석 보고서 전달 및 마케팅 포인트·상품 컨텐츠 업그레이드 컨설팅</div>
+                </div>
+                <div class="process-step">
+                    <div class="ps-num">04</div>
+                    <div class="ps-title">타겟<br>광고 진행</div>
+                    <div class="ps-desc">글로벌 빅데이터를 기반으로 구매 확률이 높은 소비자를 타겟하여 광고 송출</div>
+                </div>
+                <div class="process-step">
+                    <div class="ps-num">05</div>
+                    <div class="ps-title">판매 성과<br>보고</div>
+                    <div class="ps-desc">매출 관련 데이터 분석 보고서 전달 및 매출 향상을 위한 솔루션 제공</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Localization -->
+        <div class="biz-section-alt">
+            <div class="biz-section">
+                <div class="biz-sec-header">
+                    <div class="biz-sec-en">Localization Principle</div>
+                    <div class="biz-sec-divider"></div>
+                    <p class="biz-sec-ko">티앤모프는 50% 이상이 일본·동남아시아·대만 출신 직원으로 구성되어 국내 타 에이전시보다 현지에 맞춘 전략적 마케팅이 가능합니다. CS, 배송, 스토어 운영까지 현지어로 서비스합니다.</p>
+                </div>
+
+                <div class="principle-cards">
+                    <div class="principle-card">
+                        <div class="pc-num">PRINCIPLE 01</div>
+                        <div class="pc-title">원어 CS 응대</div>
+                        <div class="pc-subtitle">Native Language Customer Service</div>
+                        <div class="pc-desc">일본·동남아시아·대만 출신 직원을 통해 높은 퀄리티와 속도로 현지 언어 고객 응대가 가능합니다.</div>
+                    </div>
+                    <div class="principle-card">
+                        <div class="pc-num">PRINCIPLE 02</div>
+                        <div class="pc-title">주문처리 및 배송</div>
+                        <div class="pc-subtitle">Order Processing & Fulfillment</div>
+                        <div class="pc-desc">3PL 협력업체를 보유하여 신속하고 안정적인 배송을 지원합니다. 고객 배송 만족도 99% 이상을 유지합니다.</div>
+                    </div>
+                    <div class="principle-card">
+                        <div class="pc-num">PRINCIPLE 03</div>
+                        <div class="pc-title">오픈마켓 판매</div>
+                        <div class="pc-subtitle">Open Market Sales & Operation</div>
+                        <div class="pc-desc">판매 컨텐츠 제작·번역 및 상품 등록, 브랜드 오피셜몰 입점 지원 및 운영 대행까지 원스톱으로 제공합니다.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Data-Driven Marketing -->
+        <div class="biz-section">
+            <div class="biz-sec-header">
+                <div class="biz-sec-en">Data-Driven Marketing</div>
+                <div class="biz-sec-divider"></div>
+                <p class="biz-sec-ko">매일 쌓이는 124만 건의 빅데이터를 기반으로 마케팅을 기획하고, 구매 확률이 높은 소비자에게 정밀 타겟 광고를 진행합니다.</p>
+            </div>
+
+            <div class="data-grid">
+                <div class="data-card">
+                    <div class="dc-stat">1,240,000+</div>
+                    <div class="dc-title">일일 빅데이터 분석</div>
+                    <div class="dc-desc">매일 쌓이는 빅데이터를 기반으로 마케팅을 기획하고 타겟 광고를 진행합니다.</div>
+                </div>
+                <div class="data-card">
+                    <div class="dc-stat">117%</div>
+                    <div class="dc-title">팔로워 참여도 우위</div>
+                    <div class="dc-desc">티앤모프 인플루언서의 팔로워 참여도는 동남아 최상위 인플루언서 대비 117% 높습니다.</div>
+                </div>
+                <div class="data-card">
+                    <div class="dc-stat">533M+</div>
+                    <div class="dc-title">잠재 고객 도달</div>
+                    <div class="dc-desc">K뷰티 관심도가 높은 잠재 고객 533,305,748명에게 브랜드와 제품을 알립니다.</div>
+                </div>
+                <div class="data-card">
+                    <div class="dc-stat">8,021+</div>
+                    <div class="dc-title">현지 뷰티 인플루언서</div>
+                    <div class="dc-desc">7개국 8,021명 이상의 로컬 뷰티 전문 인플루언서 네트워크를 직접 관리합니다.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="cta-section">
+            <h2 data-i18n="services.cta.title">지금 시작하세요</h2>
+            <p data-i18n="services.cta.subtitle">티앤모프의 전문 서비스로 글로벌 시장에 진출하세요</p>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 data-i18n="footer.company.title">TI&MOPH</h3>
+                    <p data-i18n="footer.company.text">글로벌 K-뷰티 마케팅 전문 기업</p>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/artesinsa.official/" target="_blank" class="social-icon">📷</a>
+                        <a href="http://pf.kakao.com/_uLxhTs/chat" target="_blank" class="social-icon">💬</a>
+                        <a href="#" class="social-icon">▶️</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="footer.brand.title">브랜드</h3>
+                    <ul class="footer-links">
+                        <li><a href="https://artesinsa.com" target="_blank">ArteSinsa</a></li>
+</ul>
+                </div>
+                <div class="footer-section">
+                    <h3 data-i18n="footer.contact.title">문의</h3>
+                    <p>Email: <a href="mailto:seop1128@timoph.com">seop1128@timoph.com</a></p>
+                    <p data-i18n="footer.contact.kakao">카카오톡 채널: 티앤모프</p>
+                    <p data-i18n="footer.contact.phone">Tel: 010-9506-8857</p>
+                    <p data-i18n="footer.contact.address">서울특별시 강남구 테헤란로34길 17 혜성빌딩 5층</p>
+                    <p data-i18n="footer.contact.biz">대표 김재민 | 사업자등록번호 272-81-00128</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 TI&MOPH. All rights reserved.
+</p>
+            </div>
+        </footer>
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+        // ===== Translation Data =====
+        const translations = {
+            ko: {
+                nav: {
+                    home: "홈",
+                    about: "회사소개",
+                    services: "사업안내"
+                },
+                home: {
+                    title: "글로벌 K-뷰티를<br>세계와 연결합니다",
+                    subtitle: "브랜드 오피셜몰 입점 지원부터 운영 대행, 글로벌 유통·마케팅까지 브랜드의 해외 성장을 함께합니다",
+                    cta2: "그레이스 알아보기"
+                },
+                about: {
+                    hero: {
+                        title: "회사소개",
+                        subtitle: "브랜드의 글로벌 성장을 함께 만드는 TI&MOPH"
+                    },
+                    intro: {
+                        title: "티앤모프(TI&MOPH)는",
+                        text: "티앤모프(TI&MOPH)는 K-뷰티 브랜드의 글로벌 진출을 위한 마케팅·유통·운영 솔루션을 제공하는 기업입니다. 브랜드 오피셜몰 입점 지원, 운영 대행, 현지 시장 맞춤형 마케팅 전략을 바탕으로 브랜드가 해외 시장에서 안정적으로 성장할 수 있도록 지원합니다."
+                    },
+                    stats: {
+                        influencers: "현지 뷰티 인플루언서",
+                        influencers_desc: "티앤모프가 영향력을 직접 관리하는 로컬 뷰티 전문 인플루언서가 마케팅을 진행합니다.",
+                        reach: "잠재 고객 도달",
+                        reach_desc: "K뷰티 관심도가 높은 잠재 고객에게 브랜드와 제품을 알립니다.",
+                        engagement: "팔로워 참여도",
+                        engagement_desc: "티앤모프 인플루언서의 팔로워 참여도는 동남아 최상위 인플루언서 대비 117% 높습니다.",
+                        data: "일일 빅데이터 분석",
+                        data_desc: "매일 쌓이는 빅데이터를 기반으로 마케팅을 기획, 타겟 광고를 진행합니다.",
+                        brands: "파트너 브랜드",
+                        brands_desc: "국내 주요 K-뷰티 브랜드와 함께 글로벌 시장에서 성공적인 마케팅을 진행합니다.",
+                        countries: "글로벌 진출 국가",
+                        satisfaction: "배송 만족도",
+                        satisfaction_desc: "3PL 협력업체를 통해 신속하고 안정적인 배송으로 고객 만족도 99% 이상을 달성합니다."
+                    },
+                    vision: {
+                        title: "비전 & 미션",
+                        strong1: "비전:",
+                        text1: "비전: K-뷰티 브랜드의 글로벌 성공 파트너",
+                        strong2: "미션:",
+                        text2: "미션: 데이터 기반 마케팅과 현지화된 솔루션으로 브랜드의 글로벌 진출을 성공으로 이끕니다."
+                    },
+                    values: {
+                        title: "핵심 가치",
+                        value1: {
+                            title: "데이터 중심",
+                            text: "일일 124만 건의 빅데이터 분석을 통한 정교한 타겟 마케팅"
+                        },
+                        value2: {
+                            title: "현지화 전문성",
+                            text: "7개국 8,021명 이상의 현지 인플루언서 네트워크"
+                        },
+                        value3: {
+                            title: "통합 솔루션",
+                            text: "마케팅부터 유통, 물류까지 원스톱 서비스"
+                        }
+                    },
+                    grace: {
+                        title: "그레이스 컴퍼니",
+                        text: "티앤모프는 글로벌 H&B 브랜드 전문 기업인 (주)그레이스의 자회사로, 그레이스의 20년 이상의 글로벌 유통 노하우와 전문성을 바탕으로 K-뷰티 브랜드의 해외 진출을 지원합니다.",
+                        cta: "그레이스 자세히 보기"
+                    },
+                    cta: {
+                        title: "당신의 브랜드를 세계로",
+                        subtitle: "티앤모프와 함께 글로벌 시장에 진출하세요"
+                    },
+                    card1: {
+                        title: "Our Story",
+                        desc: "판매로 이어지는 마케팅을 위해, 티앤모프는 단순한 노출을 넘어 구매전환율 향상에 집중합니다. 실제 소비자의 리뷰가 쇼핑몰 추천보다 약 10배 높은 영향력을 가집니다."
+                    },
+                    card2: {
+                        title: "Our Localization",
+                        desc: "50% 이상이 일본·동남아·대만 출신 직원으로 구성되어 원어 CS 응대, 주문처리·배송, 오픈마켓 판매까지 현지 언어로 완전히 지원합니다."
+                    },
+                    card3: {
+                        title: "Our Values",
+                        desc: "데이터 중심의 정교한 타겟 마케팅, 현지화된 인플루언서 네트워크, 마케팅부터 물류까지 원스톱 통합 솔루션으로 글로벌 성공을 이끕니다."
+                    }
+                },
+                services: {
+                    hero: {
+                        title: "서비스",
+                        subtitle: "글로벌 유통·운영·마케팅 통합 솔루션"
+                    },
+                    main: {
+                        title: "우리의 서비스"
+                    },
+                    service1: {
+                        title: "인플루언서 마케팅",
+                        description: "현지 소비자와 시장 특성에 맞춘 콘텐츠 및 마케팅 전략으로 브랜드 메시지를 효과적으로 전달합니다.",
+                        stat1: "현지 인플루언서",
+                        stat2: "도달 범위",
+                        stat3: "팔로워 참여도",
+                        stat4: "국가 네트워크",
+                        feature1: "현지 뷰티 인플루언서 네트워크",
+                        feature2: "타겟 맞춤형 캠페인 기획",
+                        feature3: "실시간 성과 측정 및 리포팅",
+                        feature4: "ROI 중심 캠페인 운영"
+                    },
+                    service2: {
+                        title: "글로벌 이커머스",
+                        description: "브랜드 오피셜몰 입점 지원과 운영 대행, 현지 플랫폼 유통 전략을 통해 글로벌 판매 성과를 만듭니다.",
+                        stat1: "진출 국가",
+                        stat2: "파트너 브랜드",
+                        stat3: "현지 출신 직원",
+                        stat4: "고객 만족도",
+                        feature1: "글로벌 이커머스 플랫폼 입점",
+                        feature2: "현지화된 상품 페이지 최적화",
+                        feature3: "통합 물류 솔루션",
+                        feature4: "현지 고객 서비스"
+                    },
+                    service3: {
+                        title: "데이터 기반 마케팅",
+                        description: "시장 데이터와 소비자 반응을 기반으로 효율적인 광고 운영과 브랜드 성장을 위한 마케팅 전략을 제공합니다.",
+                        stat1: "일일 타겟 광고",
+                        stat2: "전환율 향상",
+                        stat3: {
+                            number: "실시간",
+                            label: "성과 모니터링"
+                        },
+                        stat4: "기반 최적화",
+                        feature1: "빅데이터 분석 및 인사이트",
+                        feature2: "타겟 광고 캠페인",
+                        feature3: "전환율 최적화 (CRO)",
+                        feature4: "AI 기반 자동화 마케팅"
+                    },
+                    cta: {
+                        title: "지금 시작하세요",
+                        subtitle: "티앤모프의 전문 서비스로 글로벌 시장에 진출하세요"
+                    }
+                },
+                footer: {
+                    company: {
+                        title: "TI&MOPH",
+                        text: "글로벌 K-뷰티 마케팅 전문 기업"
+                    },
+                    brand: {
+                        title: "브랜드",
+                        grace: "GRACE"
+                    },
+                    contact: {
+                        title: "문의",
+                        kakao: "카카오톡 채널: 티앤모프",
+                        phone: "Tel: 010-9506-8857",
+                        address: "서울특별시 강남구 테헤란로34길 17 혜성빌딩 5층",
+                        biz: "대표 김재민 | 사업자등록번호 272-81-00128"
+                    }
+                }
+            },
+            en: {
+                nav: {
+                    home: "Home",
+                    about: "About",
+                    services: "Services"
+                },
+                home: {
+                    title: "Connecting Global K-Beauty<br>to the World",
+                    subtitle: "Take your brand to global markets with data-driven marketing",
+                    cta2: "Learn About Grace"
+                },
+                about: {
+                    hero: {
+                        title: "About Us",
+                        subtitle: "TI&MOPH - Leading Global K-Beauty Marketing"
+                    },
+                    intro: {
+                        title: "TI&MOPH Is",
+                        text: "A global H&B solution company specializing in global marketing and distribution of K-beauty brands. We support brands to successfully establish themselves in global markets through data-driven sophisticated marketing strategies and localized influencer networks."
+                    },
+                    stats: {
+                        influencers: "Local Beauty Influencers",
+                        influencers_desc: "Local beauty influencers directly managed by TI&MOPH carry out marketing campaigns.",
+                        reach: "Potential Customer Reach",
+                        reach_desc: "We reach potential customers with high interest in K-Beauty and promote your brand and products.",
+                        engagement: "Follower Engagement",
+                        engagement_desc: "TI&MOPH influencer follower engagement is 117% higher than top Southeast Asian influencers.",
+                        data: "Daily Big Data Analysis",
+                        data_desc: "We plan marketing and run targeted ads based on daily accumulated big data.",
+                        brands: "Partner Brands",
+                        brands_desc: "We drive successful global marketing together with leading K-Beauty brands.",
+                        countries: "Global Markets",
+                        satisfaction: "Delivery Satisfaction",
+                        satisfaction_desc: "Achieving 99%+ customer satisfaction through fast and reliable delivery via 3PL partners."
+                    },
+                    vision: {
+                        title: "Vision & Mission",
+                        strong1: "Vision:",
+                        text1: "Vision: Global Success Partner for K-Beauty Brands",
+                        strong2: "Mission:",
+                        text2: "Mission: Leading brands to global success through data-driven marketing and localized solutions."
+                    },
+                    values: {
+                        title: "Core Values",
+                        value1: {
+                            title: "Data-Driven",
+                            text: "Sophisticated target marketing through 1.24M daily big data analyses"
+                        },
+                        value2: {
+                            title: "Localization Expertise",
+                            text: "Network of 8,021+ local influencers across 7 countries"
+                        },
+                        value3: {
+                            title: "Integrated Solutions",
+                            text: "One-stop service from marketing to distribution and logistics"
+                        }
+                    },
+                    grace: {
+                        title: "Grace Company",
+                        text: "TI&MOPH is a subsidiary of Grace Inc., a global H&B brand specialist, supporting K-beauty brands' overseas expansion based on Grace's 20+ years of global distribution know-how and expertise.",
+                        cta: "Learn More About Grace"
+                    },
+                    cta: {
+                        title: "Take Your Brand Global",
+                        subtitle: "Enter global markets with TI&MOPH"
+                    },
+                    card1: {
+                        title: "Our Story",
+                        desc: "TI&MOPH focuses on improving purchase conversion rates, going beyond mere exposure. Real consumer reviews are about 10x more influential than storefront recommendations."
+                    },
+                    card2: {
+                        title: "Our Localization",
+                        desc: "With over 50% of staff from Japan, Southeast Asia, and Taiwan, we provide full local-language support for CS, order processing, delivery, and open market sales."
+                    },
+                    card3: {
+                        title: "Our Values",
+                        desc: "Data-driven precision marketing, a localized influencer network, and one-stop integrated solutions from marketing to logistics — driving global success."
+                    }
+                },
+                services: {
+                    hero: {
+                        title: "Services",
+                        subtitle: "Data-Driven Global Marketing Solutions"
+                    },
+                    main: {
+                        title: "Our Services"
+                    },
+                    service1: {
+                        title: "Influencer Marketing",
+                        description: "Effectively deliver brand messages through a network of 8,021+ local influencers across 7 countries.",
+                        stat1: "Local Influencers",
+                        stat2: "Reach",
+                        stat3: "Follower Engagement",
+                        stat4: "Country Network",
+                        feature1: "Local Beauty Influencer Network",
+                        feature2: "Targeted Campaign Planning",
+                        feature3: "Real-time Performance Measurement & Reporting",
+                        feature4: "ROI-focused Campaign Management"
+                    },
+                    service2: {
+                        title: "Global E-Commerce",
+                        description: "Driving successful sales on global e-commerce platforms across 7 countries with 150+ partner brands.",
+                        stat1: "Markets Entered",
+                        stat2: "Partner Brands",
+                        stat3: "Local Staff",
+                        stat4: "Customer Satisfaction",
+                        feature1: "Global E-commerce Platform Entry",
+                        feature2: "Localized Product Page Optimization",
+                        feature3: "Integrated Logistics Solutions",
+                        feature4: "Local Customer Service"
+                    },
+                    service3: {
+                        title: "Data-Driven Marketing",
+                        description: "Providing sophisticated target marketing and optimized ad campaigns through 1.24M daily big data analyses.",
+                        stat1: "Daily Targeted Ads",
+                        stat2: "Conversion Rate Improvement",
+                        stat3: {
+                            number: "Real-time",
+                            label: "Performance Monitoring"
+                        },
+                        stat4: "Based Optimization",
+                        feature1: "Big Data Analysis & Insights",
+                        feature2: "Targeted Advertising Campaigns",
+                        feature3: "Conversion Rate Optimization (CRO)",
+                        feature4: "AI-powered Marketing Automation"
+                    },
+                    cta: {
+                        title: "Start Now",
+                        subtitle: "Enter global markets with TI&MOPH's professional services"
+                    }
+                },
+                footer: {
+                    company: {
+                        title: "TI&MOPH",
+                        text: "Global K-Beauty Marketing Specialist"
+                    },
+                    brand: {
+                        title: "Brands",
+                        grace: "GRACE"
+                    },
+                    contact: {
+                        title: "Contact",
+                        kakao: "KakaoTalk Channel: TI&MOPH",
+                        phone: "Tel: 010-9506-8857",
+                        address: "5F, Hyesung Building, 17, Teheran-ro 34-gil, Gangnam-gu, Seoul",
+                        biz: "CEO: Kim Jaemin | Business Reg. No. 272-81-00128"
+                    }
+                }
+            },
+            ja: {
+                nav: {
+                    home: "ホーム",
+                    about: "会社紹介",
+                    services: "サービス"
+                },
+                home: {
+                    title: "グローバルKビューティーを<br>世界とつなぐ",
+                    subtitle: "データドリブンマーケティングでブランドをグローバル市場へ",
+                    cta2: "Graceについて"
+                },
+                about: {
+                    hero: {
+                        title: "会社紹介",
+                        subtitle: "グローバルKビューティーマーケティングをリードするTI&MOPH"
+                    },
+                    intro: {
+                        title: "TI&MOPH(ティーアンドモーフ)は",
+                        text: "Kビューティーブランドのグローバルマーケティングと流通を専門とするグローバルH&Bソリューション企業です。データベースの精巧なマーケティング戦略と現地化されたインフルエンサーネットワークを通じて、ブランドがグローバル市場で成功的に定着できるよう支援します。"
+                    },
+                    stats: {
+                        influencers: "現地ビューティーインフルエンサー",
+                        influencers_desc: "ティーアンドモーフが影響力を直接管理するローカル美容専門インフルエンサーがマーケティングを行います。",
+                        reach: "潜在顧客リーチ",
+                        reach_desc: "K-ビューティーへの関心が高い潜在顧客にブランドと製品をお届けします。",
+                        engagement: "フォロワーエンゲージメント",
+                        engagement_desc: "ティーアンドモーフのインフルエンサーのエンゲージメントは東南アジアトップインフルエンサーより117%高いです。",
+                        data: "日次ビッグデータ分析",
+                        data_desc: "日々蓄積されるビッグデータをもとにマーケティングを企画し、ターゲット広告を実施します。",
+                        brands: "パートナーブランド",
+                        brands_desc: "国内主要K-ビューティーブランドとともにグローバル市場で成功を収めています。",
+                        countries: "グローバル進出国",
+                        satisfaction: "配送満足度",
+                        satisfaction_desc: "3PLパートナーによる迅速で安定した配送で顧客満足度99%以上を達成しています。"
+                    },
+                    vision: {
+                        title: "ビジョン&ミッション",
+                        strong1: "ビジョン:",
+                        text1: "ビジョン: Kビューティーブランドのグローバル成功パートナー",
+                        strong2: "ミッション:",
+                        text2: "ミッション: データドリブンマーケティングと現地化ソリューションでブランドのグローバル進出を成功に導きます。"
+                    },
+                    values: {
+                        title: "コアバリュー",
+                        value1: {
+                            title: "データ中心",
+                            text: "日次124万件のビッグデータ分析による精巧なターゲットマーケティング"
+                        },
+                        value2: {
+                            title: "現地化専門性",
+                            text: "7カ国8,021名以上の現地インフルエンサーネットワーク"
+                        },
+                        value3: {
+                            title: "統合ソリューション",
+                            text: "マーケティングから流通、物流までワンストップサービス"
+                        }
+                    },
+                    grace: {
+                        title: "グレースカンパニー",
+                        text: "TI&MOPHはグローバルH&Bブランド専門企業である(株)グレースの子会社で、グレースの20年以上のグローバル流通ノウハウと専門性を基にKビューティーブランドの海外進出を支援します。",
+                        cta: "グレース詳細を見る"
+                    },
+                    cta: {
+                        title: "あなたのブランドを世界へ",
+                        subtitle: "TI&MOPHと共にグローバル市場に進出しましょう"
+                    }
+                },
+                services: {
+                    hero: {
+                        title: "サービス",
+                        subtitle: "データドリブングローバルマーケティングソリューション"
+                    },
+                    main: {
+                        title: "私たちのサービス"
+                    },
+                    service1: {
+                        title: "インフルエンサーマーケティング",
+                        description: "7カ国8,021名以上の現地インフルエンサーネットワークを通じてブランドメッセージを効果的に伝えます。",
+                        stat1: "現地インフルエンサー",
+                        stat2: "リーチ範囲",
+                        stat3: "フォロワーエンゲージメント",
+                        stat4: "国家ネットワーク",
+                        feature1: "現地ビューティーインフルエンサーネットワーク",
+                        feature2: "ターゲットカスタマイズキャンペーン企画",
+                        feature3: "リアルタイム成果測定・レポーティング",
+                        feature4: "ROI中心キャンペーン運営"
+                    },
+                    service2: {
+                        title: "グローバルEコマース",
+                        description: "150以上のパートナーブランドと共に7カ国のグローバルEコマースプラットフォームで成功的な販売を導きます。",
+                        stat1: "進出国",
+                        stat2: "パートナーブランド",
+                        stat3: "現地出身スタッフ",
+                        stat4: "顧客満足度",
+                        feature1: "グローバルEコマースプラットフォーム入店",
+                        feature2: "現地化された商品ページ最適化",
+                        feature3: "統合物流ソリューション",
+                        feature4: "現地カスタマーサービス"
+                    },
+                    service3: {
+                        title: "データドリブンマーケティング",
+                        description: "日次124万件のビッグデータ分析を通じて精巧なターゲットマーケティングと最適化された広告キャンペーンを提供します。",
+                        stat1: "日次ターゲット広告",
+                        stat2: "コンバージョン率向上",
+                        stat3: {
+                            number: "リアルタイム",
+                            label: "成果モニタリング"
+                        },
+                        stat4: "ベース最適化",
+                        feature1: "ビッグデータ分析・インサイト",
+                        feature2: "ターゲット広告キャンペーン",
+                        feature3: "コンバージョン率最適化(CRO)",
+                        feature4: "AIベース自動化マーケティング"
+                    },
+                    cta: {
+                        title: "今すぐ始めましょう",
+                        subtitle: "TI&MOPHの専門サービスでグローバル市場に進出しましょう"
+                    }
+                },
+                footer: {
+                    company: {
+                        title: "TI&MOPH",
+                        text: "グローバルKビューティーマーケティング専門企業"
+                    },
+                    brand: {
+                        title: "ブランド",
+                        grace: "GRACE"
+                    },
+                    contact: {
+                        title: "お問い合わせ",
+                        kakao: "カカオトークチャンネル: TI&MOPH",
+                        phone: "Tel: 010-9506-8857",
+                        address: "ソウル特別市江南区テヘラン路34-17 ヘソンビル5F",
+                        biz: "代表: キム・ジェミン | 事業者登録番号 272-81-00128"
+                    }
+                }
+            },
+            zh: {
+                nav: {
+                    home: "首页",
+                    about: "公司介绍",
+                    services: "服务"
+                },
+                home: {
+                    title: "连接全球K-美妆<br>与世界",
+                    subtitle: "通过数据驱动营销将您的品牌带向全球市场",
+                    cta2: "了解Grace"
+                },
+                about: {
+                    hero: {
+                        title: "公司介绍",
+                        subtitle: "引领全球K-美妆营销的TI&MOPH"
+                    },
+                    intro: {
+                        title: "TI&MOPH(缇安莫芙)是",
+                        text: "专注K-美妆品牌全球营销与分销的全球H&B解决方案企业。通过基于数据的精准营销策略和本地化的网红网络,支持品牌在全球市场成功立足。"
+                    },
+                    stats: {
+                        influencers: "本地美妆网红",
+                        influencers_desc: "由TI&MOPH直接管理影响力的本地美妆专业网红为您进行营销推广。",
+                        reach: "潜在客户覆盖",
+                        reach_desc: "向对K-美妆高度关注的潜在客户传达品牌与产品信息。",
+                        engagement: "粉丝互动率",
+                        engagement_desc: "TI&MOPH网红的粉丝互动率比东南亚顶级网红高出117%。",
+                        data: "每日大数据分析",
+                        data_desc: "基于每日积累的大数据进行营销策划，精准投放广告。",
+                        brands: "合作品牌",
+                        brands_desc: "与国内主要K-美妆品牌携手，在全球市场实现成功营销。",
+                        countries: "全球进驻国家",
+                        satisfaction: "配送满意度",
+                        satisfaction_desc: "通过3PL合作伙伴提供快速稳定的配送服务，实现99%以上的客户满意度。"
+                    },
+                    vision: {
+                        title: "愿景与使命",
+                        strong1: "愿景:",
+                        text1: "愿景: K-美妆品牌的全球成功伙伴",
+                        strong2: "使命:",
+                        text2: "使命: 通过数据驱动营销和本地化解决方案,引领品牌成功进军全球。"
+                    },
+                    values: {
+                        title: "核心价值",
+                        value1: {
+                            title: "数据为本",
+                            text: "通过每日124万次大数据分析实现精准目标营销"
+                        },
+                        value2: {
+                            title: "本地化专业",
+                            text: "7国8,021+本地网红网络"
+                        },
+                        value3: {
+                            title: "整合方案",
+                            text: "从营销到分销、物流的一站式服务"
+                        }
+                    },
+                    grace: {
+                        title: "Grace公司",
+                        text: "TI&MOPH是全球H&B品牌专业公司Grace株式会社的子公司,基于Grace 20多年的全球分销经验和专业性,支持K-美妆品牌的海外扩张。",
+                        cta: "了解更多Grace信息"
+                    },
+                    cta: {
+                        title: "将您的品牌推向世界",
+                        subtitle: "与TI&MOPH一起进军全球市场"
+                    }
+                },
+                services: {
+                    hero: {
+                        title: "服务",
+                        subtitle: "数据驱动的全球营销解决方案"
+                    },
+                    main: {
+                        title: "我们的服务"
+                    },
+                    service1: {
+                        title: "网红营销",
+                        description: "通过7国8,021+本地网红网络有效传达品牌信息。",
+                        stat1: "本地网红",
+                        stat2: "覆盖范围",
+                        stat3: "粉丝参与度",
+                        stat4: "国家网络",
+                        feature1: "本地美妆网红网络",
+                        feature2: "目标定制化营销策划",
+                        feature3: "实时绩效测量与报告",
+                        feature4: "ROI为中心的营销运营"
+                    },
+                    service2: {
+                        title: "全球电商",
+                        description: "与150+合作品牌一起在7国全球电商平台实现成功销售。",
+                        stat1: "进驻国家",
+                        stat2: "合作品牌",
+                        stat3: "本地员工",
+                        stat4: "客户满意度",
+                        feature1: "全球电商平台入驻",
+                        feature2: "本地化产品页面优化",
+                        feature3: "整合物流解决方案",
+                        feature4: "本地客户服务"
+                    },
+                    service3: {
+                        title: "数据驱动营销",
+                        description: "通过每日124万次大数据分析提供精准目标营销和优化广告活动。",
+                        stat1: "每日精准广告",
+                        stat2: "转化率提升",
+                        stat3: {
+                            number: "实时",
+                            label: "绩效监控"
+                        },
+                        stat4: "基础优化",
+                        feature1: "大数据分析与洞察",
+                        feature2: "精准广告活动",
+                        feature3: "转化率优化(CRO)",
+                        feature4: "AI驱动的自动化营销"
+                    },
+                    cta: {
+                        title: "立即开始",
+                        subtitle: "通过TI&MOPH的专业服务进军全球市场"
+                    }
+                },
+                footer: {
+                    company: {
+                        title: "TI&MOPH",
+                        text: "全球K-美妆营销专业企业"
+                    },
+                    brand: {
+                        title: "品牌",
+                        grace: "GRACE"
+                    },
+                    contact: {
+                        title: "联系",
+                        kakao: "KakaoTalk频道: TI&MOPH",
+                        phone: "电话: 010-9506-8857",
+                        address: "首尔特别市江南区德黑兰路34-17 惠星大厦5楼",
+                        biz: "代表: 金在珉 | 营业执照号 272-81-00128"
+                    }
+                }
+            }
+        };
+
+        // ===== Language Switching =====
+        let currentLang = localStorage.getItem('preferredLanguage') || 'ko';
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('preferredLanguage', lang);
+            
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const keys = element.getAttribute('data-i18n').split('.');
+                let value = translations[lang];
+                
+                for (const key of keys) {
+                    if (value === undefined || value === null) return;
+                    value = value[key];
+                }
+                
+                if (value === undefined || value === null) return;
+                
+                if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                    element.placeholder = value;
+                } else {
+                    element.innerHTML = value;
+                }
+            });
+            
+            updateActiveLanguage(lang);
+        }
+
+        function updateActiveLanguage(lang) {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-lang') === lang) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+
+        // Initialize with saved language
+        window.addEventListener('DOMContentLoaded', () => {
+            changeLanguage(currentLang);
+        });
+
+        // ===== Page Navigation =====
+        function showPage(pageId, clickedEl) {
+            document.querySelectorAll('.page-section').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            document.getElementById(pageId).classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            if (clickedEl) clickedEl.classList.add('active');
+            
+            window.scrollTo(0, 0);
+            
+            document.getElementById('navMenu').classList.remove('active');
+        }
+
+        // ===== Navbar Scroll Effect =====
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== Mobile Menu Toggle =====
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('navMenu').classList.toggle('active');
+        });
+
+    </script>
+</body>
+</html>
